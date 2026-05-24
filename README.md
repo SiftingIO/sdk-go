@@ -33,7 +33,7 @@ func main() {
 	client := siftingio.New(siftingio.WithAPIKey(os.Getenv("SIFTING_API_KEY")))
 	ctx := context.Background()
 
-	trade, err := client.Last.Trade(ctx, "crypto", "BTCUSDT")
+	trade, err := client.Last.Trade(ctx, "crypto", "BTCUSD")
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -117,7 +117,7 @@ if err := sock.Connect(ctx); err != nil {
 }
 defer sock.Close()
 
-sock.Subscribe(ctx, siftingio.ProductCEX, "BTCUSDT", "ETHUSDT") // cex|dex|fx|us|tvl
+sock.Subscribe(ctx, siftingio.ProductCEX, "BTCUSD", "ETHUSD") // cex|dex|fx|us|tvl
 sock.Subscribe(ctx, siftingio.ProductTVL, "eth:WETH-USDC")
 
 <-ctx.Done()
@@ -128,7 +128,7 @@ Subscriptions are tracked and **replayed automatically on reconnect**. Handlers 
 ## Error handling
 
 ```go
-trade, err := client.Last.Trade(ctx, "crypto", "BTCUSDT")
+trade, err := client.Last.Trade(ctx, "crypto", "BTCUSD")
 if err != nil {
 	var apiErr *siftingio.APIError
 	if errors.As(err, &apiErr) {

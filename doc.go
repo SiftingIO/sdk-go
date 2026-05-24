@@ -6,7 +6,7 @@
 //
 //	client := siftingio.New(siftingio.WithAPIKey(os.Getenv("SIFTING_API_KEY")))
 //
-//	trade, err := client.Last.Trade(ctx, "crypto", "BTCUSDT")
+//	trade, err := client.Last.Trade(ctx, "crypto", "BTCUSD")
 //	profile, err := client.Stocks.Profile(ctx, "AAPL")
 //
 // Resources mirror the API URL structure, so the docs map 1:1 onto methods:

@@ -69,7 +69,7 @@ func TestWebSocketSubscribe(t *testing.T) {
 	}
 	defer sock.Close()
 
-	if err := sock.Subscribe(context.Background(), ProductCEX, "BTCUSDT", "ETHUSDT"); err != nil {
+	if err := sock.Subscribe(context.Background(), ProductCEX, "BTCUSD", "ETHUSD"); err != nil {
 		t.Fatal(err)
 	}
 
@@ -91,7 +91,7 @@ func TestWebSocketSubscribe(t *testing.T) {
 			t.Fatal("timeout waiting for ticks")
 		}
 	}
-	if !got["BTCUSDT"] || !got["ETHUSDT"] {
+	if !got["BTCUSD"] || !got["ETHUSD"] {
 		t.Errorf("missing symbols: %v", got)
 	}
 }

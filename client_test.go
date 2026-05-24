@@ -16,19 +16,19 @@ func TestTradeRequest(t *testing.T) {
 		gotPath = r.URL.Path
 		gotKey = r.Header.Get("X-API-Key")
 		gotAcceptEnc = r.Header.Get("Accept-Encoding")
-		_ = json.NewEncoder(w).Encode(map[string]any{"s": "BTCUSDT", "p": "45000", "P": "1", "t": 1})
+		_ = json.NewEncoder(w).Encode(map[string]any{"s": "BTCUSD", "p": "45000", "P": "1", "t": 1})
 	}))
 	defer srv.Close()
 
 	c := New(WithAPIKey("sft_test"), WithBaseURL(srv.URL))
-	trade, err := c.Last.Trade(context.Background(), "crypto", "BTCUSDT")
+	trade, err := c.Last.Trade(context.Background(), "crypto", "BTCUSD")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if trade.Symbol != "BTCUSDT" || trade.Price != "45000" {
+	if trade.Symbol != "BTCUSD" || trade.Price != "45000" {
 		t.Fatalf("unexpected trade: %+v", trade)
 	}
-	if gotPath != "/v1/last/trade/crypto/BTCUSDT" {
+	if gotPath != "/v1/last/trade/crypto/BTCUSD" {
 		t.Errorf("path = %q", gotPath)
 	}
 	if gotKey != "sft_test" {
@@ -88,7 +88,7 @@ func TestRateLimitRetryAfter(t *testing.T) {
 	defer srv.Close()
 
 	c := New(WithAPIKey("k"), WithBaseURL(srv.URL), WithMaxRetries(0))
-	_, err := c.Last.Trade(context.Background(), "crypto", "BTCUSDT")
+	_, err := c.Last.Trade(context.Background(), "crypto", "BTCUSD")
 	var apiErr *APIError
 	if !errors.As(err, &apiErr) {
 		t.Fatalf("expected *APIError, got %T", err)
@@ -107,16 +107,16 @@ func TestRetryThenSuccess(t *testing.T) {
 			_ = json.NewEncoder(w).Encode(map[string]any{"error": "stale_snapshot"})
 			return
 		}
-		_ = json.NewEncoder(w).Encode(map[string]any{"s": "BTCUSDT", "p": "1", "P": "1", "t": 1})
+		_ = json.NewEncoder(w).Encode(map[string]any{"s": "BTCUSD", "p": "1", "P": "1", "t": 1})
 	}))
 	defer srv.Close()
 
 	c := New(WithAPIKey("k"), WithBaseURL(srv.URL), WithMaxRetries(2))
-	trade, err := c.Last.Trade(context.Background(), "crypto", "BTCUSDT")
+	trade, err := c.Last.Trade(context.Background(), "crypto", "BTCUSD")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if trade.Symbol != "BTCUSDT" {
+	if trade.Symbol != "BTCUSD" {
 		t.Errorf("unexpected: %+v", trade)
 	}
 	if got := atomic.LoadInt32(&calls); got != 2 {

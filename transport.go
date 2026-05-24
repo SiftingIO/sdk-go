@@ -15,7 +15,7 @@ import (
 )
 
 // get performs an authenticated GET and decodes the JSON body into out.
-// path is relative to the host (e.g. "/v1/last/trade/crypto/BTCUSDT").
+// path is relative to the host (e.g. "/v1/last/trade/crypto/BTCUSD").
 func (c *Client) get(ctx context.Context, path string, query url.Values, out any) error {
 	fullURL := c.baseURL + path
 	if len(query) > 0 {

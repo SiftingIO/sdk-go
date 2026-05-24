@@ -14,7 +14,7 @@ func ExampleClient_rest() {
 	client := siftingio.New(siftingio.WithAPIKey(os.Getenv("SIFTING_API_KEY")))
 	ctx := context.Background()
 
-	trade, err := client.Last.Trade(ctx, "crypto", "BTCUSDT")
+	trade, err := client.Last.Trade(ctx, "crypto", "BTCUSD")
 	if err != nil {
 		var apiErr *siftingio.APIError
 		if errors.As(err, &apiErr) {
@@ -56,6 +56,6 @@ func ExampleSocket() {
 	}
 	defer sock.Close()
 
-	_ = sock.Subscribe(ctx, siftingio.ProductCEX, "BTCUSDT", "ETHUSDT")
+	_ = sock.Subscribe(ctx, siftingio.ProductCEX, "BTCUSD", "ETHUSD")
 	<-ctx.Done()
 }
