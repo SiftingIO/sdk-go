@@ -1,0 +1,10 @@
+# Go
+*.exe
+*.test
+*.out
+/vendor/
+/bin/
+
+# OS / editor
+.DS_Store
+*.swp
