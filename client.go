@@ -11,7 +11,7 @@ const (
 	defaultWSURL      = "wss://stream.sifting.io/ws/v1"
 	defaultTimeout    = 30 * time.Second
 	defaultMaxRetries = 2
-	userAgent         = "siftingio-go/0.1.0"
+	userAgent         = "siftingio-go/0.2.0"
 )
 
 // Client is the SiftingIO API client. Construct it with New and use the

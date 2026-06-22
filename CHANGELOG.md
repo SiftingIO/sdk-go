@@ -3,7 +3,19 @@
 All notable changes to the SiftingIO Go SDK are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com); the project adheres to SemVer.
 
-## [0.1.0] — Unreleased
+## [0.2.0] — 2026-06-22
+
+### Added
+- `Commodities` service: `Commodities.Bars` for historical OHLC bars on
+  commodities/metals.
+- `BarsParams.Order` to control ascending/descending bar ordering.
+
+## [0.1.1] — 2026-05-24
+
+### Changed
+- Examples now use USD-quoted symbols.
+
+## [0.1.0] — 2026-05-24
 
 Initial release.
 
