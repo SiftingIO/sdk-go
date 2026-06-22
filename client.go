@@ -36,6 +36,8 @@ type Client struct {
 	Markets *MarketsService
 	// Forex is FX OHLC bars: /v1/hist/forex/*.
 	Forex *ForexService
+	// Commodities is commodity OHLC bars: /v1/hist/commodities/*.
+	Commodities *CommoditiesService
 	// Crypto is crypto OHLCV bars: /v1/hist/crypto/*.
 	Crypto *CryptoService
 	// Dex is on-chain wallet portfolios: /v1/fnd/dex/*.
@@ -110,6 +112,7 @@ func New(opts ...Option) *Client {
 	c.Filers = &FilersService{c}
 	c.Markets = &MarketsService{c}
 	c.Forex = &ForexService{c}
+	c.Commodities = &CommoditiesService{c}
 	c.Crypto = &CryptoService{c}
 	c.Dex = &DexService{c}
 	c.EconomicCalendar = &EconomicCalendarService{c}

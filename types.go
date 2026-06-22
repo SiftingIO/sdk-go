@@ -50,12 +50,17 @@ type BarsParams struct {
 	Start string
 	// End is the inclusive upper bound. Defaults to now.
 	End string
-	// Interval is one of 1m, 5m, 15m, 30m, 1h. Default 1m.
+	// Interval is one of 1m, 5m, 15m, 30m, 1h. Default 1m. Commodities
+	// additionally support 1d.
 	Interval string
 	// Limit is bars per page. Each venue documents its own default and max.
 	Limit int
 	// Cursor is an opaque pagination cursor.
 	Cursor string
+	// Order is the time sort direction: "asc" (default, oldest→newest) or
+	// "desc" (newest→oldest, first page anchored at the latest bar).
+	// Honored on Forex and Commodities only; ignored elsewhere.
+	Order string
 }
 
 func (p *BarsParams) values() url.Values {
@@ -68,5 +73,6 @@ func (p *BarsParams) values() url.Values {
 	setStr(q, "interval", p.Interval)
 	setInt(q, "limit", p.Limit)
 	setStr(q, "cursor", p.Cursor)
+	setStr(q, "order", p.Order)
 	return q
 }
