@@ -50,8 +50,9 @@ type BarsParams struct {
 	Start string
 	// End is the inclusive upper bound. Defaults to now.
 	End string
-	// Interval is one of 1m, 5m, 15m, 30m, 1h. Default 1m. Commodities
-	// additionally support 1d.
+	// Interval is one of 1m, 5m, 15m, 30m, 1h, 1d, 1w, 1mo. Default 1m.
+	// Every /v1/hist/* route accepts the same set; 1d/1w/1mo are aggregated
+	// from 1-minute history (1w Monday-aligned, 1mo a calendar month).
 	Interval string
 	// Limit is bars per page. Each venue documents its own default and max.
 	Limit int
