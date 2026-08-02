@@ -27,6 +27,16 @@ type LastQuote struct {
 	Time    int64  `json:"t"`
 }
 
+// LastClose is the most recent previous close for one instrument. Close is a
+// decimal string (preserved exactly); Date is the UTC close date (YYYY-MM-DD)
+// and Time is the close-boundary Unix epoch milliseconds.
+type LastClose struct {
+	Symbol string `json:"s"`
+	Close  string `json:"c"`
+	Date   string `json:"d"`
+	Time   int64  `json:"t"`
+}
+
 // LastTVL is aggregated DEX pool TVL for a chain/pair.
 type LastTVL struct {
 	Chain     string `json:"chain"`
@@ -50,6 +60,14 @@ func (s *LastService) Trade(ctx context.Context, venue, symbol string) (*LastTra
 func (s *LastService) Quote(ctx context.Context, venue, symbol string) (*LastQuote, error) {
 	var out LastQuote
 	path := fmt.Sprintf("/v1/last/quote/%s/%s", url.PathEscape(venue), url.PathEscape(symbol))
+	return &out, s.client.get(ctx, path, nil, &out)
+}
+
+// Close returns the most recent previous close for a symbol on a venue
+// (stocks, crypto, forex, commodities). DEX has no previous-close product.
+func (s *LastService) Close(ctx context.Context, venue, symbol string) (*LastClose, error) {
+	var out LastClose
+	path := fmt.Sprintf("/v1/last/close/%s/%s", url.PathEscape(venue), url.PathEscape(symbol))
 	return &out, s.client.get(ctx, path, nil, &out)
 }
 
